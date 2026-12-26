@@ -1,0 +1,76 @@
+{
+  "repo": "awesome-agent-protocols",
+  "title": "Awesome Agent Protocols",
+  "tagline_en": "The interoperability layer for AI agents: tools, peer agents, editors, user interfaces and payments.",
+  "tagline_zh": "AI Agent 的互操作层：连接工具、对等 Agent、编辑器、用户界面与支付。",
+  "updated": "2026-12-26",
+  "intro_en": [
+    "A single agent is a demo; agents that talk to other agents, tools and applications need protocols. This list maps the open specifications, official SDKs, developer tools and frameworks that implement them — MCP for tools and context, A2A for peer agents, ACP for editor–agent links, AG-UI for front-end events and AP2 for payments.",
+    "Star counts are a 2026-12-26 snapshot. Protocol ecosystems move quickly: prefer versioned specifications, official SDKs and implementations that state which draft or release they target. A protocol provides structure, not trust; authenticate and authorize every peer."
+  ],
+  "intro_zh": [
+    "单个 Agent 是 Demo；要与其他 Agent、工具和应用对话，就需要协议。本清单梳理开放规范、官方 SDK、开发工具与实现框架：MCP 连接工具与上下文，A2A 连接对等 Agent，ACP 连接编辑器与 Agent，AG-UI 处理前端事件，AP2 面向支付。",
+    "Star 数为 2026-12-26 快照，协议生态变化很快。优先选带版本号的规范、官方 SDK，以及注明所实现草案或版本的仓库。协议只提供结构，不提供信任；每个对端都要认证和授权。"
+  ],
+  "principles_en": [
+    "Separate transport from semantics: stdio, Streamable HTTP, SSE, WebSocket or events are plumbing; capability negotiation and schemas are the contract.",
+    "Map the trust boundary. A server exposing tools, files or payments needs scoped credentials, least privilege and explicit user consent.",
+    "Pin the protocol revision and test against the official conformance or inspector tools before shipping.",
+    "Protocols compose: MCP server behind an A2A agent behind an AG-UI front end is normal. Document which hop owns identity and authorization.",
+    "Prefer official SDKs for production and small custom clients for learning what the wire format actually does."
+  ],
+  "principles_zh": [
+    "把传输与语义分开：stdio、Streamable HTTP、SSE、WebSocket 或事件流只是管道，能力协商与 schema 才是契约。",
+    "先画信任边界。暴露工具、文件或支付的服务器需要限定权限的凭据、最小权限与明确用户同意。",
+    "上线前固定协议修订版本，并用官方一致性工具或 Inspector 测试。",
+    "协议可以组合：MCP server 在 A2A Agent 后面、再被 AG-UI 前端连接很常见。写清哪一跳负责身份与授权。",
+    "生产优先官方 SDK，学习协议本身时写一个小客户端更有帮助。"
+  ],
+  "contributing_en": "One spec, SDK, tool or framework per PR. State the protocol and revision it implements, the language/runtime, and whether it is official. Speculation about unreleased drafts, dead SDKs and generic agent frameworks with no protocol implementation are out of scope.",
+  "contributing_zh": "每个 PR 只加一个规范、SDK、工具或框架。注明实现的协议与版本、语言/运行时、是否官方。未发布草案的猜测、停止维护的 SDK，以及没有协议实现的通用 Agent 框架不收录。",
+  "picks": [
+    {"need_en": "Build a Python MCP server quickly", "need_zh": "快速编写 Python MCP 服务器", "pick": "FastMCP"},
+    {"need_en": "Use the official TypeScript MCP SDK", "need_zh": "使用官方 TypeScript MCP SDK", "pick": "MCP TypeScript SDK"},
+    {"need_en": "Inspect and test an MCP server", "need_zh": "检查和测试 MCP 服务器", "pick": "MCP Inspector"},
+    {"need_en": "Connect one agent to another agent", "need_zh": "让一个 Agent 与另一个 Agent 通信", "pick": "A2A Protocol"},
+    {"need_en": "Connect an editor to a coding agent", "need_zh": "把编辑器连接到编码 Agent", "pick": "Agent Client Protocol"},
+    {"need_en": "Stream agent events into a front end", "need_zh": "把 Agent 事件流接入前端", "pick": "AG-UI"},
+    {"need_en": "Let agents initiate payments", "need_zh": "让 Agent 发起支付", "pick": "AP2"},
+    {"need_en": "Find a community MCP server", "need_zh": "查找社区 MCP 服务器", "pick": "MCP Registry"}
+  ],
+  "sections": [
+    {"id":"specs","title_en":"Core specifications","title_zh":"核心协议规范","intro_en":"Canonical specifications and official extensions. Read these before choosing an implementation.","intro_zh":"权威规范与官方扩展。选实现之前先读这些。","items":[
+      {"name":"Model Context Protocol","type":"framework","url":"https://github.com/modelcontextprotocol/modelcontextprotocol","stars":10012,"desc_en":"Specification and documentation for MCP, the standard for connecting AI applications to external tools, resources and prompts.","desc_zh":"MCP 的规范与文档：连接 AI 应用与外部工具、资源和提示的标准。"},
+      {"name":"MCP Apps","type":"framework","url":"https://github.com/modelcontextprotocol/ext-apps","stars":3301,"desc_en":"Official spec and SDK for MCP Apps, a protocol for interactive UIs embedded in AI chat clients and served by MCP servers.","desc_zh":"MCP Apps 官方规范与 SDK：由 MCP 服务器提供、嵌入 AI 聊天客户端的交互式 UI 协议。"},
+      {"name":"A2A Protocol","type":"framework","url":"https://github.com/a2aproject/A2A","stars":27084,"desc_en":"Agent2Agent open protocol and specification for communication and interoperability between opaque agentic applications.","desc_zh":"Agent2Agent 开放协议与规范，用于不透明 Agent 应用之间的通信与互操作。"},
+      {"name":"Agent Client Protocol","type":"framework","url":"https://github.com/agentclientprotocol/agent-client-protocol","stars":4959,"desc_en":"ACP: a protocol for connecting any code editor to any coding agent, analogous to LSP but for agent sessions.","desc_zh":"ACP：把任意代码编辑器连接到任意编码 Agent 的协议，类似面向 Agent 会话的 LSP。"},
+      {"name":"AG-UI","type":"framework","url":"https://github.com/ag-ui-protocol/ag-ui","stars":23967,"desc_en":"Agent-User Interaction Protocol for streaming agent events, state and tool calls into frontend applications.","desc_zh":"Agent-User Interaction Protocol，把 Agent 事件、状态和工具调用流式接入前端应用。"},
+      {"name":"AP2","type":"framework","url":"https://github.com/google-agentic-commerce/AP2","stars":3311,"desc_en":"Agent Payments Protocol: open specification and samples for secure, interoperable agent-initiated payments.","desc_zh":"Agent Payments Protocol：安全、可互操作的 Agent 发起支付开放规范与示例。"},
+      {"name":"AgentNetworkProtocol","type":"framework","url":"https://github.com/agent-network-protocol/AgentNetworkProtocol","stars":1507,"desc_en":"ANP: an open protocol for agent discovery, identity and communication on an open agent network.","desc_zh":"ANP：面向开放 Agent 网络的发现、身份与通信开放协议。"}
+    ]},
+    {"id":"sdk","title_en":"Official SDKs and developer tools","title_zh":"官方 SDK 与开发工具","intro_en":"Language SDKs, registries and test tooling maintained by the protocol projects.","intro_zh":"协议项目维护的语言 SDK、注册中心与测试工具。","items":[
+      {"name":"MCP Python SDK","type":"framework","url":"https://github.com/modelcontextprotocol/python-sdk","stars":25260,"desc_en":"Official Python SDK for building MCP servers and clients with sync and async APIs.","desc_zh":"官方 Python SDK，用同步和异步 API 构建 MCP 服务器与客户端。"},
+      {"name":"MCP TypeScript SDK","type":"framework","url":"https://github.com/modelcontextprotocol/typescript-sdk","stars":13994,"desc_en":"Official TypeScript SDK for MCP servers and clients, including Streamable HTTP and stdio transports.","desc_zh":"官方 TypeScript SDK，用于 MCP 服务器和客户端，包含 Streamable HTTP 与 stdio 传输。"},
+      {"name":"MCP Go SDK","type":"framework","url":"https://github.com/modelcontextprotocol/go-sdk","stars":5511,"desc_en":"Official Go SDK for MCP servers and clients, maintained in collaboration with Google.","desc_zh":"官方 Go SDK，用于 MCP 服务器和客户端，与 Google 合作维护。"},
+      {"name":"MCP Java SDK","type":"framework","url":"https://github.com/modelcontextprotocol/java-sdk","stars":3786,"desc_en":"Official Java SDK for MCP servers and clients, maintained with Spring AI.","desc_zh":"官方 Java SDK，用于 MCP 服务器和客户端，与 Spring AI 共同维护。"},
+      {"name":"MCP Kotlin SDK","type":"framework","url":"https://github.com/modelcontextprotocol/kotlin-sdk","stars":1510,"desc_en":"Official Kotlin SDK for MCP servers and clients, maintained with JetBrains.","desc_zh":"官方 Kotlin SDK，用于 MCP 服务器和客户端，与 JetBrains 共同维护。"},
+      {"name":"MCP Rust SDK","type":"framework","url":"https://github.com/modelcontextprotocol/rust-sdk","stars":4278,"desc_en":"Official Rust SDK for building MCP servers and clients.","desc_zh":"用于构建 MCP 服务器与客户端的官方 Rust SDK。"},
+      {"name":"MCP Inspector","type":"framework","url":"https://github.com/modelcontextprotocol/inspector","stars":11567,"desc_en":"Deterministic testing and debugging tools for MCP servers.","desc_zh":"面向 MCP 服务器的确定性测试与调试工具。"},
+      {"name":"MCP Registry","type":"framework","url":"https://github.com/modelcontextprotocol/registry","stars":7603,"desc_en":"Community-driven registry service for discovering MCP servers with namespace and metadata checks.","desc_zh":"社区驱动的 MCP 服务器注册服务，带命名空间与元数据校验。"},
+      {"name":"A2A Python SDK","type":"framework","url":"https://github.com/a2aproject/a2a-python","stars":2303,"desc_en":"Official Python SDK implementing the Agent2Agent protocol.","desc_zh":"实现 Agent2Agent 协议的官方 Python SDK。"},
+      {"name":"A2A JavaScript SDK","type":"framework","url":"https://github.com/a2aproject/a2a-js","stars":668,"desc_en":"Official JavaScript SDK implementing the Agent2Agent protocol.","desc_zh":"实现 Agent2Agent 协议的官方 JavaScript SDK。"}
+    ]},
+    {"id":"frameworks","title_en":"Frameworks and adapters","title_zh":"开发框架与适配器","intro_en":"Higher-level libraries that expose protocol features with less boilerplate. Check their supported revision before production use.","intro_zh":"以更少样板代码暴露协议能力的高层库。生产使用前核对其支持的规范版本。","items":[
+      {"name":"FastMCP","type":"framework","url":"https://github.com/PrefectHQ/fastmcp","stars":29129,"desc_en":"Pythonic framework for building MCP servers and clients, with tools, resources, prompts, auth and deployment helpers.","desc_zh":"Python 风格的 MCP 服务器与客户端框架，提供服务端工具、资源、提示、鉴权与部署辅助。"},
+      {"name":"FastMCP (TypeScript)","type":"framework","url":"https://github.com/punkpeye/fastmcp","stars":3295,"desc_en":"TypeScript framework for building MCP servers with session, auth and transport helpers.","desc_zh":"用于构建 MCP 服务器的 TypeScript 框架，提供会话、鉴权与传输辅助。"},
+      {"name":"mcp-use","type":"framework","url":"https://github.com/mcp-use/mcp-use","stars":11107,"desc_en":"Full-stack MCP framework for building MCP Apps and servers and connecting agents to MCP tools.","desc_zh":"全栈 MCP 框架，用于构建 MCP Apps 与服务器，并把 Agent 接入 MCP 工具。"},
+      {"name":"LangChain MCP Adapters","type":"framework","url":"https://github.com/langchain-ai/langchain-mcp-adapters","stars":3636,"desc_en":"Adapters that turn MCP tools into LangChain and LangGraph tools; archived, retained as a migration reference.","desc_zh":"把 MCP 工具转换为 LangChain、LangGraph 工具的适配器；已归档，作为迁移参考保留。"},
+      {"name":"OpenAI Agents SDK","type":"framework","url":"https://github.com/openai/openai-agents-python","stars":31579,"desc_en":"Lightweight multi-agent framework with MCP tool integration, handoffs, guardrails and tracing.","desc_zh":"轻量多 Agent 框架，集成 MCP 工具、handoff、护栏与追踪。"},
+      {"name":"Google ADK","type":"framework","url":"https://github.com/google/adk-python","stars":22839,"desc_en":"Code-first Python toolkit for building, evaluating and deploying agents with multi-agent composition and tool integrations.","desc_zh":"代码优先的 Python Agent 工具包，支持多 Agent 组合、工具集成、评测与部署。"}
+    ]},
+    {"id":"learning","title_en":"Samples and learning resources","title_zh":"示例与学习资源","intro_en":"Runnable examples and curriculum-style guides for learning the protocols hands-on.","intro_zh":"可运行示例与课程式指南，用于动手学习协议。","items":[
+      {"name":"A2A Samples","type":"repository","url":"https://github.com/a2aproject/a2a-samples","stars":1889,"desc_en":"Sample agents and applications demonstrating Agent2Agent protocol interactions and orchestration patterns.","desc_zh":"展示 Agent2Agent 协议交互与编排模式的示例 Agent 和应用。"},
+      {"name":"MCP for Beginners","type":"repository","url":"https://github.com/microsoft/mcp-for-beginners","stars":17944,"desc_en":"Open curriculum introducing MCP fundamentals through cross-language examples in .NET, Java, TypeScript, JavaScript, Rust and Python.","desc_zh":"开源 MCP 入门课程，用 .NET、Java、TypeScript、JavaScript、Rust、Python 跨语言示例讲解基础。"}
+    ]}
+  ]
+}
